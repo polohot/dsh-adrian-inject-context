@@ -8,9 +8,8 @@ Inject Context for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deeps
 - **Simple / Advanced datasets** — two independent context lists; the active mode's dataset is what gets injected (exclusive)
 - **Per-entry checkboxes** — toggle any entry on/off, applies from the next request
 - **Per-entry frequency (v0.3.0)** — each entry has an **Every turn** switch: ticked (default) the entry is injected right after every message; unticked it is injected only at the start of a session and never again — restart-safe, detected from the session's persisted sourced-message surface plus in-memory per-session tracking
-- **Native Settings UI** — Settings → Inject Context: add, edit, delete, toggle, save
+- **Native Settings UI** — Settings → Inject Context: add, edit, reorder, delete, toggle, preview, save
 - **Persistent** — datasets and active mode survive sessions and restarts
-- **Standalone manager page** — also available at `/adrian-inject-context`
 
 ## Screenshots
 
@@ -25,7 +24,7 @@ Inject Context for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deeps
 ## Install
 
 ```sh
-dsh plugin --profile web add github:polohot/dsh-adrian-inject-context#v0.4.1
+dsh plugin --profile web add github:polohot/dsh-adrian-inject-context#v0.4.2
 ```
 
 ## Usage
@@ -76,6 +75,7 @@ Store: `~/.dsh/adrian-inject-context.json` (schema v2, auto-migrated from v1):
 
 - The Settings section is rebuilt: a separate active-dataset control, compact entry rows that open into an editor, an injected-size summary with a preview, reorder, delete with Undo, an unsaved-changes bar with Discard, and Ctrl/Cmd+S. It uses the shell's own `Button`, `Switch`, `SegmentedControl` and `SegmentedTabs`, with native fallbacks.
 - The section registers its own nav icon through the `settings.section.icon` slot, so it no longer shows the generic gear.
+- v0.4.2 removes the standalone manager page at `/adrian-inject-context`. The Settings section does everything it did. The `/adrian-inject-context/data`, `/save` and `/prompt` routes stay.
 - The client loads `@deepseek-ai/dsh-client-ui-primitives/client`, the specifier that DSH 0.3 recommends, and falls back to the package root.
 - The peer range adds `>=0.3.0-0`, because strict semver does not match a 0.3 prerelease against `>=0.2.0-rc.2`.
 

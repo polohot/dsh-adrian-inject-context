@@ -1,6 +1,6 @@
 # adrian-inject-context bundle patch: one host row over the profile.
 # The row name resolves from the profile's own node_modules where
-# `dsh plugin --profile web add github:polohot/dsh-adrian-inject-context#v0.4.1`
+# `dsh plugin --profile web add github:polohot/dsh-adrian-inject-context#v0.4.2`
 # installed this package.
 - insert:
     - id: adrian-inject-context
