@@ -1,6 +1,6 @@
 {
   "name": "dsh-adrian-inject-context",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Inject Context for DeepSeek Harness (DSH): persist your own context entries and inject them as a standalone 'Remember:' row — right after your message — per turn or once per session (per-entry 'Every turn' switch). Simple/Advanced datasets, native Settings editor, standalone manager page.",
   "type": "module",
   "main": "lib/index.js",
@@ -46,6 +46,6 @@
     "node": ">=20"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.0-rc.2"
+    "@deepseek-ai/dsh": ">=0.2.0-rc.2 || >=0.3.0-0"
   }
 }

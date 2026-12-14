@@ -25,17 +25,22 @@ Inject Context for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deeps
 ## Install
 
 ```sh
-dsh plugin --profile web add polohot/dsh-adrian-inject-context
+dsh plugin --profile web add github:polohot/dsh-adrian-inject-context#v0.4.1
 ```
 
 ## Usage
 
 1. Open **Settings → Inject Context**
-2. Add context entries; per row, two switches:
-   - **Enabled** — off = never injected
-   - **Every turn** (ticked by default) — ticked = injected right after every message; unticked = only the first message of a session
-3. Pick the active tab (**Simple**/**Advanced**) — its dataset feeds the injection
-4. Send any message and check the **Trajectory**: your message sits above the `Remember:` block (order: SYSTEM → your message → `Remember:`)
+2. In the **Injection** card, choose the **Active dataset** (**Simple** or **Advanced**). Only that dataset is injected. The change is saved at once and does not save your unsaved entry edits.
+3. The **Added to each message** row shows how many entries are injected and how many characters (and rough tokens) each message gets. Click **Preview** to see the exact `Remember:` block.
+4. In the **Entries** card, the tabs choose which dataset you edit. Each entry is one row:
+   - The switch turns the entry on or off. An off entry is never injected.
+   - The title is the first line of the text. Click it (or the arrow) to open the editor.
+   - In the editor, choose **Every turn** or **First message only**, and edit the text.
+   - The arrows change the order. The order of the entries is the order of the lines in the block.
+   - The bin deletes the entry. Click **Undo** in the save bar to get it back.
+5. Click **Save** (or press Ctrl+S / Cmd+S). **Discard** returns to the last saved state.
+6. Send any message and check the **Trajectory**: your message sits above the `Remember:` block (order: SYSTEM → your message → `Remember:`)
 
 ### Per-entry frequency (v0.3.0)
 
@@ -64,8 +69,15 @@ Store: `~/.dsh/adrian-inject-context.json` (schema v2, auto-migrated from v1):
 
 ## Requirements
 
-- DeepSeek Harness `dsh` ≥ 0.2.0-rc.2 (tested on the web profile)
+- DeepSeek Harness `dsh` ≥ 0.2.0-rc.2, including 0.3.0-rc.2 (tested on the web profile)
 - Not compatible with `dsh` 0.1.x — see *Session format v4* below
+
+### DSH 0.3 (v0.4.1)
+
+- The Settings section is rebuilt: a separate active-dataset control, compact entry rows that open into an editor, an injected-size summary with a preview, reorder, delete with Undo, an unsaved-changes bar with Discard, and Ctrl/Cmd+S. It uses the shell's own `Button`, `Switch`, `SegmentedControl` and `SegmentedTabs`, with native fallbacks.
+- The section registers its own nav icon through the `settings.section.icon` slot, so it no longer shows the generic gear.
+- The client loads `@deepseek-ai/dsh-client-ui-primitives/client`, the specifier that DSH 0.3 recommends, and falls back to the package root.
+- The peer range adds `>=0.3.0-0`, because strict semver does not match a 0.3 prerelease against `>=0.2.0-rc.2`.
 
 ## How it works
 
